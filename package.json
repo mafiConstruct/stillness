@@ -1,0 +1,11 @@
+{
+  "name": "stillness",
+  "version": "1.0.0",
+  "description": "A small pixel-art survival game about standing still in the dark.",
+  "license": "MIT",
+  "scripts": {
+    "build": "esbuild main.js --bundle --minify --outfile=still.js --format=iife"
+  },
+  "dependencies": { "phaser": "4.2.1" },
+  "devDependencies": { "esbuild": "^0.28.2" }
+}
