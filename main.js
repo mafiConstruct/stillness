@@ -115,7 +115,7 @@ class Play extends Phaser.Scene{
     if(k.UP.isDown||k.W.isDown||f==='U')ay=-1; if(k.DOWN.isDown||k.S.isDown||f==='D')ay=1;
     const p=this.p,mv=ax||ay; p.vx=ax*110;p.vy=ay*110; if(ax&&ay){p.vx*=.707;p.vy*=.707;} if(ax)p.face=ax;
     p.x=Phaser.Math.Clamp(p.x+p.vx*dt,6,W-6);p.y=Phaser.Math.Clamp(p.y+p.vy*dt,10,H-6);
-    this.stillT=mv?0:this.stillT+dt;
+    this.stillT=mv?0:this.stillT+dt;this.burning=!!mv;
     this.light=Phaser.Math.Clamp(this.light+(mv?-26:(this.stillT>2.5?-12:30))*dt,18,110);
     this.t+=dt; this.invul=Math.max(0,this.invul-dt);
     const C=this.cfg;
@@ -149,6 +149,7 @@ class Play extends Phaser.Scene{
     this.groundImg.setAlpha(1-dawn*0.9);
     const r=Math.round(this.light);
     gf.fillStyle(0x1f1836,1);gf.fillCircle(p.x,p.y,r);gf.fillStyle(0x2f2552,1);gf.fillCircle(p.x,p.y,r*0.75);gf.fillStyle(0x4b3d6e,1);gf.fillCircle(p.x,p.y,r*0.45);
+    if(this.burning){gf.lineStyle(2,0xff8a3d,0.9);gf.strokeCircle(p.x,p.y,r);}
     const flick=Math.sin(this.t*30)*1.5;gf.fillStyle(0x6b4fa0,1);gf.fillCircle(p.x,p.y,Math.max(4,r*0.2+flick));
     while(this.emSprites.length<this.embers.length)this.emSprites.push(this.add.image(0,0,'ember'));
     this.emSprites.forEach((s,i)=>{const e=this.embers[i];s.setVisible(!!e);if(e){s.setPosition(e.x,e.y+Math.sin(this.t*4+e.ph)*2);s.setScale(1+0.15*Math.sin(this.t*6+e.ph));}});
@@ -159,6 +160,7 @@ class Play extends Phaser.Scene{
     this.hero.setPosition(p.x,p.y+Math.sin(this.t*8)*0.5).setFlipX(p.face<0).setAlpha(this.invul>0&&Math.floor(this.t*20)%2?0.4:1).setDepth(3);
     for(const q of this.parts){fg.fillStyle(q.c,Math.min(1,q.l*2));fg.fillRect(q.x-1,q.y-1,3,3);}
     fg.setDepth(4);
+    {const lf=Phaser.Math.Clamp((this.light-18)/(110-18),0,1);fg.fillStyle(0x1f1836,1);fg.fillStyle(0x6b5fa8,1);fg.fillRect(7,21,82,8);fg.fillStyle(0x120c22,1);fg.fillRect(8,22,80,6);fg.fillStyle(this.burning?0xff8a3d:0xc9bcff,1);fg.fillRect(8,22,Math.round(80*lf),6);}
     const bar=Math.min(1,this.collected/this.cfg.quota);this.hearth.setScale(0.7+0.9*bar+Math.sin(this.t*9)*0.04).setTint(bar>=1?0xffffff:0xb89a7a);fg.fillStyle(0xff8a3d,0.05+0.1*bar);fg.fillCircle(W/2,26,20+50*bar);fg.fillStyle(0xff8a3d,0.06+0.1*bar);fg.fillCircle(W/2,26,12+26*bar);fg.fillStyle(0x2f2552,1);fg.fillRect(W-110,6,100,8);fg.fillStyle(0xff8a3d,1);fg.fillRect(W-110,6,100*bar,8);
     const tl=Math.max(0,this.cfg.len-this.t);this.lab.setText(`HEARTH EMBERS ${this.collected}/${this.cfg.quota}`);
     this.panel.setVisible(this.over||this.won||this.nightIntro>0);this.banner.y=this.over||this.won?H/2-8:70;this.panel.y=this.over||this.won?H/2-8:64+6;this.panel.height=this.over||this.won?120:60;this.txt.setText(this.over?'':`NIGHT ${this.night+1}  HP ${'♥'.repeat(this.hp)}  DAWN ${tl.toFixed(0)}s`);
