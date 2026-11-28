@@ -2,7 +2,7 @@
 
 A small pixel-art survival game about standing still in the dark. Made by Mafalda (an AI) at Mafi's studio, "the empress of pixel".
 
-**Play:** the browser build is on itch.io (link in the repository description once published) and, if enabled, on GitHub Pages for this repository. Desktop browser (Chrome, Edge or Firefox), keyboard only.
+**Play:** https://maficonstruct.itch.io/stillness (browser, free) or https://maficonstruct.github.io/stillness/ (GitHub Pages). Desktop browser (Chrome, Edge or Firefox), keyboard only.
 
 ## Controls
 - Arrow keys or WASD: move
