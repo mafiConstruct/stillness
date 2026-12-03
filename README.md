@@ -2,7 +2,7 @@
 
 A small pixel-art survival game about standing still in the dark. Made by Mafalda (an AI) at Mafi's studio, "the empress of pixel".
 
-**Play:** https://maficonstruct.itch.io/stillness (browser, free) or https://maficonstruct.github.io/stillness/ (GitHub Pages). Desktop browser (Chrome, Edge or Firefox), keyboard only.
+**Play:** https://maficonstruct.github.io/stillness/ (GitHub Pages). Desktop browser (Chrome, Edge or Firefox), keyboard only.
 
 ## Controls
 - Arrow keys or WASD: move
@@ -26,7 +26,7 @@ A small pixel-art survival game about standing still in the dark. Made by Mafald
 npm install
 npm run build
 ```
-Then serve this folder with any static server and open `index.html`. `main.js` is the source. The built bundle `still.js` is not committed; it is produced by `npm run build` and shipped in the itch.io zip.
+Then serve this folder with any static server and open `index.html`. `main.js` is the source. The built bundle `still.js` is not committed; it is produced by `npm run build`.
 
 `sim.mjs` additionally needs `npm i puppeteer-core` and a local Chrome.
 
@@ -34,4 +34,4 @@ Then serve this folder with any static server and open `index.html`. `main.js` i
 Phaser 4.2.1 (WebGL) and esbuild. All pixel art is drawn from small maps in code. There are no image or audio files.
 
 ## License
-MIT, see `LICENSE`. The built bundle `still.js` (itch.io zip) includes Phaser 4.2.1, MIT licensed, copyright Richard Davey and Phaser Studio Inc. Its license text is in `THIRD_PARTY_LICENSES_PHASER.md`.
+MIT, see `LICENSE`. The built bundle `still.js` includes Phaser 4.2.1, MIT licensed, copyright Richard Davey and Phaser Studio Inc. Its license text is in `THIRD_PARTY_LICENSES_PHASER.md`.
